@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoLingua – Adaptive Sprachkompetenz durch reale Interaktion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">GL</div>
+      <div>
+        <h1>GoLingua</h1>
+        <p class="tagline">Adaptive Kompetenzentwicklung auf Basis realer Sprachinteraktion</p>
+      </div>
+    </div>
+    <div class="lang-switcher">
+      <label for="activeLang">Aktive Lernsprache</label>
+      <select id="activeLang">
+        <option value="en">Englisch</option>
+        <option value="es">Spanisch</option>
+        <option value="cs">Tschechisch</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="dashboard" role="tab">Übersicht</button>
+    <button class="tab" data-view="conversation" role="tab">Gespräch dokumentieren</button>
+    <button class="tab" data-view="archive" role="tab">Lernarchiv</button>
+    <button class="tab" data-view="training" role="tab">Adaptives Training</button>
+    <button class="tab" data-view="consent" role="tab">Einwilligung &amp; Datenschutz</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="grid">
+        <div class="card kpi">
+          <span class="kpi-label">Dokumentierte Gespräche</span>
+          <span class="kpi-value" id="kpi-conversations">0</span>
+          <span class="kpi-sub">zustimmungsbasiert erfasst</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Aktiver Wortschatz</span>
+          <span class="kpi-value" id="kpi-vocab">0</span>
+          <span class="kpi-sub">Einträge im Archiv</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Identifizierte Muster</span>
+          <span class="kpi-value" id="kpi-patterns">0</span>
+          <span class="kpi-sub">wiederkehrende Unsicherheiten</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Trainingsimpulse</span>
+          <span class="kpi-value" id="kpi-impulses">0</span>
+          <span class="kpi-sub">individualisiert abgeleitet</span>
+        </div>
+      </div>
+
+      <div class="grid two-col">
+        <div class="card">
+          <h2>Thematische Schwerpunkte</h2>
+          <p class="muted">Kontexte, in denen Sprache tatsächlich angewendet wurde.</p>
+          <div id="topic-chart" class="bar-chart"></div>
+        </div>
+        <div class="card">
+          <h2>Kompetenzfortschritt</h2>
+          <p class="muted">Entwicklung des gewachsenen Sprachrepertoires.</p>
+          <div id="progress-chart" class="progress-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Zuletzt erkannte Muster</h2>
+        <p class="muted">Das System unterscheidet situative Abweichungen von strukturell wiederkehrenden Unsicherheiten.</p>
+        <ul id="recent-patterns" class="pattern-list"></ul>
+      </div>
+    </section>
+
+    <!-- CONVERSATION -->
+    <section id="view-conversation" class="view">
+      <div class="card">
+        <h2>Neues Gespräch dokumentieren</h2>
+        <p class="muted">
+          Die Dokumentation erfolgt ausschließlich auf Basis aktiver Zustimmung aller Beteiligten.
+          Du kannst den Eintrag jederzeit widerrufen.
+        </p>
+
+        <div class="form-row">
+          <label>Kontext / Thema</label>
+          <input type="text" id="conv-topic" placeholder="z. B. Arbeitsbesprechung, Einkauf, Smalltalk" />
+        </div>
+        <div class="form-row two">
+          <div>
+            <label>Gesprächspartner:in</label>
+            <input type="text" id="conv-partner" placeholder="z. B. Kolleg:in, Tandempartner:in" />
+          </div>
+          <div>
+            <label>Dauer (Minuten)</label>
+            <input type="number" id="conv-duration" min="1" value="10" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Gesprächsnotiz / Äußerungen</label>
+          <textarea id="conv-text" rows="6" placeholder="Notiere Sätze oder Passagen, die du analysieren lassen möchtest."></textarea>
+        </div>
+
+        <div class="consent-box">
+          <label class="checkbox">
+            <input type="checkbox" id="consent-doc" />
+            Ich stimme der Dokumentation dieses Gesprächsinhalts zu (Opt-in).
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="consent-analysis" />
+            Ich stimme der sprachlichen Analyse zur Ableitung adaptiver Trainingsimpulse zu.
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="consent-partner" />
+            Alle Gesprächspartner:innen haben der Dokumentation zugestimmt.
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="btn-analyze" class="primary">Gespräch analysieren &amp; speichern</button>
+          <button id="btn-clear" class="secondary">Zurücksetzen</button>
+        </div>
+        <p id="conv-feedback" class="feedback"></p>
+      </div>
+
+      <div class="card">
+        <h3>Letzte Einträge</h3>
+        <ul id="conv-list" class="conv-list"></ul>
+      </div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section id="view-archive" class="view">
+      <div class="card">
+        <h2>Konsolidiertes Lernarchiv</h2>
+        <p class="muted">
+          Sämtliche im Lernprozess entstandenen Vokabeln, Beispielsätze und thematischen Wortschatzbereiche –
+          transparent zugänglich und jederzeit widerrufbar.
+        </p>
+        <div class="filter-row">
+          <input type="text" id="archive-search" placeholder="Archiv durchsuchen …" />
+          <select id="archive-topic">
+            <option value="">Alle Themen</option>
+          </select>
+        </div>
+        <div id="archive-groups" class="archive"></div>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section id="view-training" class="view">
+      <div class="card" id="training-empty">
+        <h2>Adaptives Training</h2>
+        <p class="muted">
+          Trainingsimpulse werden aus real beobachteten Sprachmustern abgeleitet.
+          Dokumentiere zuerst ein Gespräch, um personalisierte Übungen zu erhalten.
+        </p>
+      </div>
+      <div class="card hidden" id="training-active">
+        <div class="training-head">
+          <h2>Aktueller Trainingsimpuls</h2>
+          <span class="chip" id="training-chip">—</span>
+        </div>
+        <p class="impulse-context" id="training-context"></p>
+        <h3 id="training-prompt"></h3>
+        <div id="training-options" class="options"></div>
+        <p id="training-feedback" class="feedback"></p>
+        <div class="actions">
+          <button id="btn-next" class="primary">Nächster Impuls</button>
+          <button id="btn-skip" class="secondary">Impuls überspringen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSENT -->
+    <section id="view-consent" class="view">
+      <div class="card">
+        <h2>Einwilligung &amp; Datenschutz</h2>
+        <p>
+          GoLingua verarbeitet Gesprächsinhalte ausschließlich auf Basis einer aktiven,
+          granular steuerbaren Einwilligung aller Beteiligten. Alle Daten werden lokal im Browser
+          gespeichert und können jederzeit vollständig gelöscht werden.
+        </p>
+        <ul class="principles">
+          <li><strong>Opt-in:</strong> Ohne aktive Zustimmung erfolgt keine Dokumentation.</li>
+          <li><strong>Granularität:</strong> Dokumentation, Analyse und Speicherung sind einzeln steuerbar.</li>
+          <li><strong>Widerrufbarkeit:</strong> Einzelne Einträge oder das gesamte Archiv lassen sich jederzeit löschen.</li>
+          <li><strong>Datensparsamkeit:</strong> Es werden nur die Inhalte verarbeitet, die du aktiv bereitstellst.</li>
+          <li><strong>Transparenz:</strong> Jeder Analyseschritt ist im Archiv nachvollziehbar dargestellt.</li>
+        </ul>
+        <div class="actions">
+          <button id="btn-export" class="secondary">Daten exportieren (JSON)</button>
+          <button id="btn-wipe" class="danger">Alle Daten löschen</button>
+        </div>
+        <p id="consent-feedback" class="feedback"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>GoLingua MVP · Prototyp im Rahmen der Tiroler Innovationsförderung</span>
+    <span class="muted">Lokale Speicherung · keine Serverübertragung</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
