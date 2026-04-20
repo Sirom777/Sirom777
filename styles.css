@@ -178,8 +178,8 @@ main { padding: 24px 32px 64px; }
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 14px;
+  padding: 12px;
+  font-size: 16px;
   outline: none;
   font-family: inherit;
 }
@@ -320,8 +320,26 @@ button:active { transform: translateY(1px); }
 
 .hidden { display: none !important; }
 
+button.primary, button.secondary, button.danger {
+  min-height: 44px;
+}
+
 @media (max-width: 640px) {
-  .app-header, .tabs, main, .app-footer { padding-left: 16px; padding-right: 16px; }
+  .app-header, .tabs, main, .app-footer { padding-left: 14px; padding-right: 14px; }
+  .app-header { padding-top: 16px; padding-bottom: 16px; }
+  main { padding-top: 16px; padding-bottom: 48px; }
   .form-row.two { grid-template-columns: 1fr; }
   .filter-row { grid-template-columns: 1fr; }
+  .tab { padding: 12px 14px; font-size: 13px; }
+  h1 { font-size: 18px; }
+  .tagline { font-size: 12px; }
+  .kpi-value { font-size: 28px; }
+  .card { padding: 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .actions button { width: 100%; }
+  .bar-row { grid-template-columns: 110px 1fr 34px; }
+  .progress-row { grid-template-columns: 80px 1fr 44px; }
+  .lang-switcher { width: 100%; }
+  .lang-switcher select { flex: 1; }
 }
